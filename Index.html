@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <title>Slaqa Salon</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Navbar */
+    .navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background-color: #FFD800;
+  position: fixed; /* make it fixed */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+
+    .logo img {
+      height: 100px;
+      width: auto;
+      transition: all 0.3s ease;
+      filter: brightness(1.1) drop-shadow(0 0 5px rgba(212, 175, 55, 0.3));
+    }
+
+    .logo img:hover {
+      transform: scale(1.05);
+      filter: brightness(1.2) drop-shadow(0 0 8px rgba(212, 175, 55, 0.5));
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #000;
+      font-weight: 600;
+      font-size: 1.1rem;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: color 0.3s ease;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: #000;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* ===== MOBILE STYLES ===== */
+@media (max-width: 900px) {
+
+  .navbar {
+    background-color: #FFD800;
+  }
+}
+
+    /* Hero */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      padding: 8rem 2rem;
+      background: 
+        linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url('assets/img/hero.jpg') center/cover no-repeat;
+    }
+
+    .hero-content {
+      max-width: 1200px;
+      width: 100%;
+      padding: 0 2rem;
+    }
+
+    /* Hero headings and paragraphs */
+.hero h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  color: #fff;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+}
+
+.hero h1 .highlight {
+  background: linear-gradient(90deg, #ffd700, #f5a623);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero h2 {
+  font-size: 2rem;
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  color: #ffd700;
+  text-shadow: 1px 1px 6px rgba(0,0,0,0.6);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  color: #eee;
+  max-width: 850px;
+  margin-left: auto;
+  margin-right: auto;
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.hero-intro {
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-bottom: 2rem;
+}
+
+    .cta-button {
+      display: inline-block;
+      background-color: #ffc400;
+      color: #0f0f0f;
+      padding: 0.9rem 2.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 1px;
+      border: 2px solid #000000;
+      transition: all 0.3s ease;
+    }
+
+    .cta-button:hover {
+      background-color: transparent;
+      color: #d4af37;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    /* Mobile menu */
+    .mobile-menu-btn {
+      display: none;
+      font-size: 2rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 2.8rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 1rem 1.5rem;
+      }
+
+      .logo img {
+        height: 70px;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        height: 100vh;
+        width: 250px;
+        background-color: rgba(10,10,10,0.98);
+        flex-direction: column;
+        justify-content: flex-start;
+        padding-top: 5rem;
+        gap: 2rem;
+        transition: right 0.3s ease;
+        border-left: 2px solid #ffc400;
+      }
+
+      .nav-links.active {
+        right: 0;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+        color: #000;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+      .cta-button {
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+      }
+    }
+
+    .about-us {
+  padding: 6rem 2rem;
+  background-color: #000000; /* dark background for contrast */
+  color: #fff;
+}
+
+.about-container {
+  display: flex;
+  flex-wrap: wrap;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 2rem;
+  align-items: center;
+}
+
+.about-text {
+  flex: 1 1 500px;
+}
+
+.about-text h2 {
+  font-size: 3rem;
+  color: #ffd700; /* gold accent */
+  margin-bottom: 1rem;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.5);
+}
+
+.about-text h3 {
+  font-size: 1.8rem;
+  color: #ffd700;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+}
+
+.about-text p {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+  color: #eee;
+}
+
+.about-text ul {
+  list-style-type: disc;
+  margin-left: 1.5rem;
+  margin-top: 1rem;
+}
+
+.about-text ul li {
+  margin-bottom: 0.8rem;
+  line-height: 1.6;
+}
+
+.about-image {
+  flex: 1 1 500px;
+  display: flex;
+  justify-content: center;
+}
+
+.about-image img {
+  width: 100%;
+  max-width: 500px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.05);
+}
+
+/* Book Now button in About Us section */
+.about-cta {
+  display: inline-block;
+  background-color: #ffc400;
+  color: #000000;
+  padding: 0.9rem 2.5rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  margin-top: 2rem;
+  border: 2px solid #d4af37;
+  transition: all 0.3s ease;
+}
+
+.about-cta:hover {
+  background-color: transparent;
+  color: #d4af37;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 992px) {
+  .about-container {
+    flex-direction: column-reverse;
+  }
+
+  .about-text, .about-image {
+    flex: 1 1 100%;
+  }
+
+  .about-text h2 {
+    font-size: 2.5rem;
+  }
+
+  .about-text h3 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Services Section - Clean Layout */
+.services {
+  padding: 6rem 2rem;
+  background: #000;
+  color: #fff;
+}
+
+.services h2 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 3rem;
+  color: #FFD800;
+  font-weight: 800;
+}
+
+.services-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  gap: 3rem;
+}
+
+/* Category Card */
+.service-card {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  background: #111;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+}
+
+.service-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.service-content {
+  padding: 2.5rem;
+}
+
+.service-content h3 {
+  font-size: 2.2rem;
+  color: #FFD800;
+  margin-bottom: 1.5rem;
+}
+
+/* Service list */
+.service-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.2);
+  font-size: 1.05rem;
+}
+
+.service-item span {
+  color: #FFD800;
+  font-weight: 600;
+}
+
+/* Price badges */
+.price-badges {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.price-badge {
+  background: #FFD800;
+  color: #000;
+  padding: 0.25rem 0.6rem;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .service-card {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card img {
+    height: 240px;
+  }
+}
+
+/* Gallery Section */
+.gallery {
+  padding: 7rem 2rem;
+  background: linear-gradient(180deg, #000 0%, #111 100%);
+  color: #fff;
+}
+
+.gallery h2 {
+  text-align: center;
+  font-size: 3rem;
+  color: #FFD800;
+  margin-bottom: 1rem;
+  font-weight: 800;
+}
+
+.gallery p {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 4rem;
+  font-size: 1.2rem;
+  color: #ddd;
+}
+
+/* Gallery Grid */
+.gallery-grid {
+  max-width: 1300px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Gallery Card */
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  cursor: pointer;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease, filter 0.6s ease;
+}
+
+/* Overlay */
+.gallery-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.85),
+    rgba(0,0,0,0.2)
+  );
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+}
+
+/* Overlay text */
+.gallery-overlay h4 {
+  font-size: 1.4rem;
+  color: #FFD800;
+  margin-bottom: 0.3rem;
+}
+
+.gallery-overlay span {
+  font-size: 0.9rem;
+  color: #ccc;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Hover Effects */
+.gallery-item:hover img {
+  transform: scale(1.15);
+  filter: brightness(0.85);
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+  .gallery h2 {
+    font-size: 2.2rem;
+  }
+}
+
+/* Locations – Clean & Modern */
+.locations {
+  padding: 7rem 2rem;
+  background: #f7f7f7; /* soft light background */
+}
+
+.locations h2 {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 800;
+  margin-bottom: 0.8rem;
+  color: #111;
+}
+
+.locations p {
+  text-align: center;
+  font-size: 1.15rem;
+  max-width: 720px;
+  margin: 0 auto 4rem;
+  color: #555;
+}
+
+/* Grid */
+.locations-grid {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 2.5rem;
+}
+
+/* Card */
+.location-card {
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.location-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+}
+
+/* Image */
+.location-card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+/* Content */
+.location-content {
+  padding: 2rem;
+}
+
+.location-content h3 {
+  font-size: 1.7rem;
+  margin-bottom: 0.4rem;
+  color: #111;
+}
+
+.location-content span {
+  display: block;
+  font-size: 1.05rem;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+/* Buttons */
+.location-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.location-btn {
+  text-decoration: none;
+  padding: 0.6rem 1.5rem;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: 2px solid #FFD800;
+  transition: all 0.3s ease;
+}
+
+/* Primary */
+.location-btn.map {
+  background: #FFD800;
+  color: #000;
+}
+
+/* Secondary */
+.location-btn.whatsapp {
+  background: transparent;
+  color: #111;
+}
+
+.location-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+/* Motto */
+.location-motto {
+  text-align: center;
+  margin-top: 4rem;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #111;
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .locations h2 {
+    font-size: 2.2rem;
+  }
+}
+
+/* Contact – Premium */
+.contact {
+  padding: 7rem 2rem;
+  background: #000000;
+}
+
+.contact h2 {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.5rem;
+}
+
+.contact p {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 4rem;
+  font-size: 1.15rem;
+  color: #ffe600;
+}
+
+/* Layout */
+.contact-wrapper {
+  max-width: 1200px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3rem;
+}
+
+/* Left panel */
+.contact-info {
+  background: #fff;
+  padding: 3rem;
+  border-radius: 20px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
+}
+
+.contact-info h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+}
+
+.contact-info span {
+  display: block;
+  font-size: 1.05rem;
+  color: #666;
+  margin-bottom: 2rem;
+}
+
+/* Contact rows */
+.contact-row {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-row i {
+  font-size: 1.4rem;
+  color: #111;
+}
+
+.contact-row a {
+  text-decoration: none;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #111;
+}
+
+/* WhatsApp Button */
+.whatsapp-cta {
+  margin-top: 2.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 2.2rem;
+  background: #25D366;
+  color: #fff;
+  border-radius: 40px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whatsapp-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(37,211,102,0.4);
+}
+
+/* Right panel */
+.contact-social {
+  background: linear-gradient(135deg, #111, #000);
+  padding: 3rem;
+  border-radius: 20px;
+  color: #fff;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+}
+
+.contact-social h3 {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  color: #FFD800;
+}
+
+/* Social links */
+.social-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.social-link {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  text-decoration: none;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  transition: transform 0.3s ease;
+}
+
+.social-link i {
+  font-size: 1.5rem;
+  color: #FFD800;
+}
+
+.social-link:hover {
+  transform: translateX(8px);
+}
+
+/* Motto */
+.contact-motto {
+  text-align: center;
+  margin-top: 4rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #111;
+}
+
+/* Mobile */
+@media (max-width: 900px) {
+  .contact-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
+.footer-bottom {
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 14px;
+  color: #777;
+  background: #fafafa;
+  border-top: 1px solid #eaeaea;
+
+  /* Mobile fixes */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  line-height: 1.6;
+}
+
+.footer-bottom a {
+  font-weight: 700;
+  color: #111;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.footer-bottom a:hover {
+  color: #c9a227;
+}
+
+/* Extra polish for small devices */
+@media (max-width: 480px) {
+  .footer-bottom {
+    font-size: 13px;
+    padding: 16px 10px;
+  }
+}
+
+
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="logo">
+    <a href="index.html">
+      <img src="assets/img/logo.png" alt="Slaqa Salon Logo">
+    </a>
+  </div>
+
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#index">Home</a></li>
+    <li><a href="#about-us">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+
+  <button class="mobile-menu-btn" id="mobileMenuBtn">
+  <span class="menu-icon">☰</span>
+   
+</button>
+
+</nav>
+
+
+  <main class="hero" id="index">
+    <div class="hero-content">
+     <h1>Welcome to <span class="highlight">Slaqa Salon</span></h1>
+    <p class="hero-intro">Experience top-notch grooming and styling services. We bring style, comfort, and luxury together for your perfect look.</p>
+    </div>
+  </main>
+
+  <section class="about-us" id="about-us">
+  <div class="about-container">
+    <!-- Text Content -->
+    <div class="about-text">
+      <h2>About Slaqa Salon</h2>
+      <p><strong>Slaqa Salon</strong> was established by <strong>Ndumiso Chiya</strong> (also known as Ndumiso Malusi Chiya) as a barbershop in 2015. Operating with the motto <em>"Stay Clean, Stay Fresh"</em>, the salon aims to grow into a franchised empire.</p>
+      
+      <p>Slaqa Salon began its journey in Waterloo, South Africa, as a barbershop. Due to client demand, it expanded services to include ladies' hairstyling in 2017, transforming into a full-service salon.</p>
+      
+      <h3>Key Aspects of the Business:</h3>
+      <ul>
+        <li><strong>Mission:</strong> To arm other barbers with skills and eventually franchise the brand.</li>
+        <li><strong>Branding:</strong> Distinctive black & yellow colors with an "S" logo and "Q" scissors.</li>
+        <li><strong>Community Focus:</strong> Strong roots in township communities, providing positive experiences for all clients.</li>
+        <li><strong>Expansion:</strong> Launched the <strong>Nambita Cafe</strong> in Kwamashu in 2025, adding a food industry venture.</li>
+      </ul>
+     
+
+          <!-- Book Now Button -->
+     <a href="#contact" class="cta-button about-cta">Book Now</a>
+
+    </div>
+
+    <!-- Image Content -->
+    <div class="about-image">
+      <img src="assets/img/about.jpg" alt="Slaqa Salon interior or team">
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2>Our Services</h2>
+
+  <div class="services-grid">
+
+    <!-- MEN -->
+    <div class="service-card">
+      <img src="assets/img/services-men.jpg" alt="Men Haircuts">
+
+      <div class="service-content">
+        <h3>Men</h3>
+
+        <div class="service-item">
+          Chiskop
+          <div class="price-badges">
+            <div class="price-badge">R50</div>
+          </div>
+        </div>
+
+        <div class="service-item">
+          Plain Brush
+          <div class="price-badges">
+            <div class="price-badge">R50</div>
+            <div class="price-badge">Black R140</div>
+            <div class="price-badge">Colour R250</div>
+          </div>
+        </div>
+
+        <div class="service-item">
+          Brush / High Top / Taper
+          <div class="price-badges">
+            <div class="price-badge">R80</div>
+            <div class="price-badge">Black R170</div>
+            <div class="price-badge">Colour R250</div>
+          </div>
+        </div>
+
+        <div class="service-item">
+          Mohawk / Makhado / Curls
+          <div class="price-badges">
+            <div class="price-badge">R80</div>
+            <div class="price-badge">Black R170</div>
+            <div class="price-badge">Colour R250</div>
+          </div>
+        </div>
+
+        <div class="service-item">
+          Shaving / Trimming
+          <div class="price-badges">
+            <div class="price-badge">R20</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- WOMEN -->
+    <div class="service-card">
+      <img src="assets/img/services-women.jpg" alt="Women Hairstyles">
+
+      <div class="service-content">
+        <h3>Women</h3>
+
+        <div class="service-item">
+          Short Hair
+          <div class="price-badges">
+            <div class="price-badge">R40</div>
+            <div class="price-badge">Black R140</div>
+            <div class="price-badge">Colour R250</div>
+          </div>
+        </div>
+
+        <div class="service-item">
+          Hair Wash
+          <div class="price-badges">
+            <div class="price-badge">R60</div>
+          </div>
+        </div>
+
+        <div class="service-item">
+          Ladies Cut
+          <div class="price-badges">
+            <div class="price-badge">R80</div>
+            <div class="price-badge">Black R170</div>
+            <div class="price-badge">Colour R250</div>
+          </div>
+        </div>
+
+        <div class="service-item">
+          S-Curl
+          <div class="price-badges">
+            <div class="price-badge">R150</div>
+            <div class="price-badge">R250</div>
+          </div>
+        </div>
+
+        <div class="service-item">
+          Twizzing
+          <div class="price-badges">
+            <div class="price-badge">R20</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- KIDS -->
+    <div class="service-card">
+      <img src="assets/img/services-kids.jpg" alt="Kids Haircuts">
+
+      <div class="service-content">
+        <h3>Kids</h3>
+
+        <div class="service-item">
+          Chiskop
+          <div class="price-badges">
+            <div class="price-badge">R40</div>
+          </div>
+        </div>
+
+        <div class="service-item">
+          Brush
+          <div class="price-badges">
+            <div class="price-badge">R40</div>
+            <div class="price-badge">Black R120</div>
+            <div class="price-badge">Colour R200</div>
+          </div>
+        </div>
+
+        <div class="service-item">
+          Fade Cut
+          <div class="price-badges">
+            <div class="price-badge">R60</div>
+            <div class="price-badge">Black R150</div>
+            <div class="price-badge">Colour R200</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <h2>Our Work</h2>
+  <p>
+    Clean fades. Sharp lines. Bold styles.  
+    Take a look at the craft that defines Slaqa Salon.
+  </p>
+
+  <div class="gallery-grid">
+
+    <!-- MEN -->
+    <div class="gallery-item">
+      <img src="assets/img/gallery-men-1.png" alt="Men haircut">
+      <div class="gallery-overlay">
+        <div>
+          <h4>Fresh Fade</h4>
+          <span>Men</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="assets/img/gallery-men-2.png" alt="Men haircut">
+      <div class="gallery-overlay">
+        <div>
+          <h4>Clean Line-Up</h4>
+          <span>Men</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WOMEN -->
+    <div class="gallery-item">
+      <img src="assets/img/gallery-women-1.png" alt="Women hairstyle">
+      <div class="gallery-overlay">
+        <div>
+          <h4>Elegant Styling</h4>
+          <span>Women</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="assets/img/gallery-women-2.png" alt="Women hairstyle">
+      <div class="gallery-overlay">
+        <div>
+          <h4>Bold Look</h4>
+          <span>Women</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- KIDS -->
+    <div class="gallery-item">
+      <img src="assets/img/gallery-kids-1.png" alt="Kids haircut">
+      <div class="gallery-overlay">
+        <div>
+          <h4>Little Fresh</h4>
+          <span>Kids</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-item">
+      <img src="assets/img/gallery-kids-2.png" alt="Kids haircut">
+      <div class="gallery-overlay">
+        <div>
+          <h4>Young Style</h4>
+          <span>Kids</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="locations" id="locations">
+  <h2>Our Locations</h2>
+  <p>
+    Visit one of our branches and enjoy professional grooming
+    in a clean, welcoming environment.
+  </p>
+
+  <div class="locations-grid">
+
+    <!-- KwaMashu -->
+    <div class="location-card">
+      <img src="assets/img/1.jpg" alt="Slaqa Salon KwaMashu">
+      <div class="location-content">
+        <h3>KwaMashu</h3>
+        <span>F 206 Bhejane Road</span>
+
+        <div class="location-actions">
+          <a href="https://maps.app.goo.gl/Mj9eaFtEeLPXKsis5" class="location-btn map">View Map</a>
+ 
+        </div>
+      </div>
+    </div>
+
+    <!-- Waterloo -->
+    <div class="location-card">
+      <img src="assets/img/2.PNG" alt="Slaqa Salon Waterloo">
+      <div class="location-content">
+        <h3>Waterloo</h3>
+        <span>46 Pricklepear Road</span>
+
+        <div class="location-actions">
+          <a href="https://maps.app.goo.gl/x8XU3ZUhxLX1Ct2h8" class="location-btn map">View Map</a>
+  
+        </div>
+      </div>
+    </div>
+
+    <!-- Umlazi -->
+    <div class="location-card">
+      <img src="assets/img/3.PNG" alt="Slaqa Salon Umlazi">
+      <div class="location-content">
+        <h3>Umlazi</h3>
+        <span>A Section 1 Swazi Road</span>
+
+        <div class="location-actions">
+          <a href="https://share.google/7dQkbaLZdsRwGMBma" class="location-btn map">View Map</a>
+ 
+        </div>
+      </div>
+    </div>
+
+ 
+ 
+</section>
+
+<section class="contact" id="contact">
+  <h2>Get In Touch</h2>
+  <p>
+    Book an appointment, reach out directly, or follow us on social media.
+    We’re always ready to keep you sharp.
+  </p>
+
+  <div class="contact-wrapper">
+
+    <!-- CONTACT INFO -->
+    <div class="contact-info">
+      <h3>Contact Details</h3>
+      <span>Fast response • Professional service • Trusted brand</span>
+
+      <div class="contact-row">
+        <i class="fa-solid fa-phone"></i>
+        <a href="tel:0665641784">066 564 1784</a>
+      </div>
+
+      <div class="contact-row">
+        <i class="fa-brands fa-whatsapp"></i>
+        <a href="https://wa.me/27665641784" target="_blank">
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <a href="https://wa.me/27665641784" target="_blank" class="whatsapp-cta">
+        <i class="fa-brands fa-whatsapp"></i>
+        Book via WhatsApp
+      </a>
+    </div>
+
+    <!-- SOCIAL MEDIA -->
+    <div class="contact-social">
+      <h3>Follow Slaqa Salon</h3>
+
+      <div class="social-list">
+        <a href="https://facebook.com/SlaqaSalon" target="_blank" class="social-link">
+          <i class="fa-brands fa-facebook-f"></i>
+          facebook.com/SlaqaSalon
+        </a>
+
+        <a href="https://www.instagram.com/slaqa_salon/" target="_blank" class="social-link">
+          <i class="fa-brands fa-instagram"></i>
+          @slaqa_salon
+        </a>
+
+        <a href="https://www.tiktok.com/@slaqasalon" target="_blank" class="social-link">
+          <i class="fa-brands fa-tiktok"></i>
+          @slaqasalon
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="contact-motto">
+    Stay Clean, Stay Fresh 💈🖤💛
+  </div>
+</section>
+
+
+<footer class="footer-bottom">
+  Website Designed & Maintained by
+  <a href="https://philani-khumalo-portfolio.vercel.app/" target="_blank">
+    Nhlakanipho Philani Khumalo
+  </a>
+</footer>
+
+
+
+
+  <script>
+  const mobileBtn = document.getElementById('mobileMenuBtn');
+  const navLinks = document.getElementById('navLinks');
+  const navItems = navLinks.querySelectorAll('a');
+
+  // Toggle mobile menu
+  mobileBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+
+    const isOpen = navLinks.classList.contains('active');
+    mobileBtn.textContent = isOpen ? '✕' : '☰';
+
+    // Force nav links to white on mobile
+    navItems.forEach(link => {
+      link.style.color = isOpen ? '#ffffff' : '';
+    });
+  });
+
+  // Close menu when clicking a nav link
+  navItems.forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      mobileBtn.textContent = '☰';
+
+      // Reset color
+      navItems.forEach(l => l.style.color = '');
+    });
+  });
+</script>
+
+
+
+
+</body>
+</html>
